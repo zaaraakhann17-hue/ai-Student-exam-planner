@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}Subject Architecture | Apex Planner{% endblock %}
+{% block content %}
+<div class="dashboard-layout animate-fade-in">
+    <!-- Sidebar Partial Linkage Wrapper -->
+    <aside class="app-sidebar">
+        <div>
+            <div class="sidebar-brand">
+                <div style="width:12px; height:12px; background:var(--accent-cyan); border-radius:50%;"></div>
+                <span>Apex Exam Engine</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="{{ url_for('dashboard_home') }}" class="sidebar-link">Dashboard Matrix</a></li>
+                <li><a href="{{ url_for('subject_index') }}" class="sidebar-link active">Subject Modules</a></li>
+                <li><a href="{{ url_for('exam_index') }}" class="sidebar-link">Exam Calendars</a></li>
+                <li><a href="{{ url_for('task_index') }}" class="sidebar-link">Study Sprints</a></li>
+                <li><a href="#" class="sidebar-link">AI Core Engine</a></li>
+            </ul>
+        </div>
+        <a href="{{ url_for('auth_logout') }}" class="sidebar-link" style="color: #ef4444;">Terminate Session</a>
+    </aside>
+
+    <main class="dashboard-mainframe">
+        <header class="dashboard-header">
+            <div>
+                <h1 style="font-weight:700; font-size:2rem; letter-spacing:-0.5px;">Subject Modules</h1>
+                <p style="color:var(--text-secondary);">Manage structural course footprints.</p>
+            </div>
+            <button class="btn-premium" style="width:auto; padding:12px 24px;" onclick="document.getElementById('subModal').classList.add('active')">+ Add Course</button>
+        </header>
+
+        <section class="analytics-grid" style="margin-top:24px;">
+            {% for sub in subjects %}
+            <!-- Fixed Card Style: Uses a CSS variable to pass the dynamic color safely without upsetting the linter -->
+            <div class="premium-glass-card" style="padding:24px; position:relative; border-top: 4px solid var(--subject-border-color); --subject-border-color: {{ sub.color_hex if sub.color_hex else '#6366f1' }};">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                    <h3 style="font-weight:600; font-size:1.15rem;">{{ sub.name }}</h3>
+                    <form method="POST" action="{{ url_for('subject_delete', id=sub.id) }}" onsubmit="return confirm('Confirm complete structural data wipe?');">
+                        <button type="submit" class="btn-action-icon" style="color:#f87171;">🗑</button>
+                    </form>
+                </div>
+                <div style="margin-top:20px; display:flex; gap:16px; font-size:0.875rem; color:var(--text-secondary);">
+                    <div>Chapters: <strong style="color:white;">{{ sub.chapter_count }}</strong></div>
+                    <div>Topics: <strong style="color:white;">{{ sub.topic_count }}</strong></div>
+                </div>
+            </div>
+            {% else %}
+            <p style="color:var(--text-secondary);">No configured items present inside your cluster environment.</p>
+            {% endfor %}
+        </section>
+    </main>
+</div>
+
+<!-- Modal Dialog System Container Layer -->
+<div class="modal-overlay" id="subModal">
+    <div class="premium-glass-card modal-wrapper">
+        <div style="display:flex; justify-content:space-between; margin-bottom:24px;">
+            <h3 style="font-weight:600;">Configure Course Node</h3>
+            <button class="btn-action-icon" onclick="document.getElementById('subModal').classList.remove('active')">✕</button>
+        </div>
+        <form method="POST" action="{{ url_for('subject_index') }}">
+            <div class="form-group">
+                <label class="form-label">Course Designation Title</label>
+                <input type="text" name="name" class="form-input" required placeholder="Advanced Applied Machine Learning">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Brand Color Indicator</label>
+                <input type="color" name="color_hex" class="form-input" style="height:50px; padding:4px;" value="#6366f1">
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                <div class="form-group">
+                    <label class="form-label">Chapters Count</label>
+                    <input type="number" name="chapter_count" class="form-input" value="0">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Topics Subcount</label>
+                    <input type="number" name="topic_count" class="form-input" value="0">
+                </div>
+            </div>
+            <button type="submit" class="btn-premium">Commit To Data Store</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

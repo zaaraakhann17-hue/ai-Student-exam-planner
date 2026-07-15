@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Quiz Execution Mode | Apex Planner{% endblock %}
+{% block content %}
+<div class="auth-wrapper" style="align-items: flex-start; padding-top:60px;">
+    <div class="premium-glass-card animate-fade-in" style="width:100%; max-width:750px; padding:40px; margin-bottom:60px;">
+        <div style="display:flex; justify-content:between; border-bottom:1px solid var(--glass-border); padding-bottom:16px; margin-bottom:32px;">
+            <div>
+                <h2 style="font-weight:700; color:var(--accent-cyan);">{{ quiz.title }}</h2>
+                <p style="color:var(--text-secondary); font-size:0.9rem; margin-top:4px;">Evaluation Node Tier Strategy: <strong>{{ quiz.difficulty }}</strong></p>
+            </div>
+        </div>
+
+        <form method="POST" action="{{ url_for('quiz_attempt', quiz_id=quiz.id) }}">
+            {% for q in data.questions %}
+            <div style="margin-bottom:32px; padding:20px; background:rgba(255,255,255,0.02); border-radius:12px; border:1px solid var(--glass-border);">
+                <p style="font-size:1.05rem; font-weight:600; margin-bottom:16px;"><span style="color:var(--accent-purple);">Q{{ loop.index }}.</span> {{ q.question_text }}</p>
+                
+                {% if q.type == 'mcq' or q.type == 'true_false' %}
+                    <div style="display:flex; flex-direction:column; gap:12px;">
+                        {% for option in q.options %}
+                        <label style="display:flex; align-items:center; gap:12px; cursor:pointer; color:var(--text-secondary);">
+                            <input type="radio" name="question_{{ q.id }}" value="{{ option }}" required style="accent-color: var(--accent-cyan); width:18px; height:18px;">
+                            <span>{{ option }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <!-- Short/Long Text Processing Block -->
+                    <div class="form-group" style="margin-bottom:0;">
+                        <input type="text" name="question_{{ q.id }}" class="form-input" required placeholder="Type key concept answer validation strings...">
+                    </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+            <div style="display:flex; gap:16px; margin-top:40px;">
+                <button type="submit" class="btn-premium">Submit Evaluation Package</button>
+                <a href="{{ url_for('quiz_dashboard') }}" class="btn-premium" style="background:rgba(255,255,255,0.05); color:white; text-align:center; text-decoration:none; width:auto; padding:14px 28px;">Abort</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

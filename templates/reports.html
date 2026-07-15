@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Executive Analytics Registry | Apex Planner{% endblock %}
+{% block content %}
+<div class="dashboard-layout animate-fade-in">
+    <aside class="app-sidebar">
+        <div>
+            <div class="sidebar-brand">
+                <div style="width:12px; height:12px; background:var(--accent-cyan); border-radius:50%;"></div>
+                <span>Apex Exam Engine</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="{{ url_for('dashboard_home') }}" class="sidebar-link">Dashboard Matrix</a></li>
+                <li><a href="{{ url_for('subject_index') }}" class="sidebar-link">Subject Modules</a></li>
+                <li><a href="{{ url_for('exam_index') }}" class="sidebar-link">Exam Calendars</a></li>
+                <li><a href="{{ url_for('task_index') }}" class="sidebar-link">Study Sprints</a></li>
+                <li><a href="{{ url_for('quiz_dashboard') }}" class="sidebar-link">AI Core Engine</a></li>
+                <li><a href="{{ url_for('reports_dashboard') }}" class="sidebar-link active">Analytics Reports</a></li>
+            </ul>
+        </div>
+        <a href="{{ url_for('auth_logout') }}" class="sidebar-link" style="color: #ef4444;">Terminate Session</a>
+    </aside>
+
+    <main class="dashboard-mainframe">
+        <header class="dashboard-header">
+            <div>
+                <h1 style="font-weight:700; font-size:2rem; letter-spacing:-0.5px;">Executive Analytics & Reports</h1>
+                <p style="color:var(--text-secondary);">Export production-grade performance summaries for academic reviews.</p>
+            </div>
+        </header>
+
+        <div class="premium-glass-card" style="padding:40px; text-align:center; max-width:600px; margin: 40px auto;">
+            <div style="font-size:3rem; margin-bottom:20px;">📊</div>
+            <h3 style="font-weight:600; margin-bottom:12px; font-size:1.5rem;">Generate Exam Readiness Ledger</h3>
+            <p style="color:var(--text-secondary); margin-bottom:32px; font-size:0.95rem; line-height:1.6;">
+                This process compiles data points from your registered subjects, completed study milestones, and active streak metrics into an official document layout.
+            </p>
+            <a href="{{ url_for('reports_download_pdf') }}" class="btn-premium" style="display:inline-block; text-decoration:none; padding:14px 32px; width:auto;">
+                💾 Download Production-Grade PDF Report
+            </a>
+        </div>
+    </main>
+</div>
+{% endblock %}

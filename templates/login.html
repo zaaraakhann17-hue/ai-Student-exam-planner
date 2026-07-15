@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Login | AI Student Exam Planner{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="premium-glass-card auth-card animate-fade-in">
+        <!-- Fixed Header: Standard background-clip property included for total cross-browser safety -->
+        <h2 style="margin-bottom: 8px; font-weight: 700; background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Welcome Back</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 32px; font-size: 0.9rem;">Sign in to check your personalized schedule dashboard configuration.</p>
+        
+        <form method="POST" action="{{ url_for('auth_login') }}">
+            <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" name="email" class="form-input" placeholder="alex@university.edu" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-input" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn-premium">Verify Access Credentials</button>
+        </form>
+        <p style="margin-top: 24px; text-align: center; font-size: 0.875rem; color: var(--text-secondary);">
+            New to the portal? <a href="{{ url_for('auth_register') }}" style="color: var(--accent-blue); text-decoration: none; font-weight: 600;">Create Account</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+{% block title %}Exam Registry Calendars | Apex Planner{% endblock %}
+{% block content %}
+<div class="dashboard-layout animate-fade-in">
+    <aside class="app-sidebar">
+        <div>
+            <div class="sidebar-brand">
+                <div style="width:12px; height:12px; background:var(--accent-cyan); border-radius:50%;"></div>
+                <span>Apex Exam Engine</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="{{ url_for('dashboard_home') }}" class="sidebar-link">Dashboard Matrix</a></li>
+                <li><a href="{{ url_for('subject_index') }}" class="sidebar-link">Subject Modules</a></li>
+                <li><a href="{{ url_for('exam_index') }}" class="sidebar-link active">Exam Calendars</a></li>
+                <li><a href="#" class="sidebar-link">Study Sprints</a></li>
+                <li><a href="#" class="sidebar-link">AI Core Engine</a></li>
+            </ul>
+        </div>
+        <a href="{{ url_for('auth_logout') }}" class="sidebar-link" style="color: #ef4444;">Terminate Session</a>
+    </aside>
+
+    <main class="dashboard-mainframe">
+        <header class="dashboard-header">
+            <div>
+                <h1 style="font-weight:700; font-size:2rem; letter-spacing:-0.5px;">Exam Calendars</h1>
+                <p style="color:var(--text-secondary);">Track critical checkpoints alongside live countdown timers.</p>
+            </div>
+            <button class="btn-premium" style="width:auto; padding:12px 24px;" onclick="document.getElementById('examModal').classList.add('active')">+ Log Exam Event</button>
+        </header>
+
+        <div class="premium-glass-card premium-table-wrapper">
+            <table class="premium-table">
+                <thead>
+                    <tr>
+                        <th>Exam Target</th>
+                        <th>Subject</th>
+                        <th>Schedule Metrics</th>
+                        <th>Priority Index</th>
+                        <th>Time Remaining Indicator</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ex in exams %}
+                    <tr>
+                        <td><strong>{{ ex.exam_name }}</strong></td>
+                        <td>{{ ex.subject.name }}</td>
+                        <td>{{ ex.date.strftime('%b %d, %Y') }} @ {{ ex.time.strftime('%I:%M %p') }}</td>
+                        <td><span class="badge-priority {{ ex.priority }}">{{ ex.priority }}</span></td>
+                        <td><span class="live-countdown" data-timestamp="{{ ex.date.isoformat() }}T{{ ex.time.isoformat() }}">Calculating...</span></td>
+                        <td>
+                            <form method="POST" action="{{ url_for('exam_delete', id=ex.id) }}" onsubmit="return confirm('Wipe target log?');">
+                                <button type="submit" class="btn-action-icon" style="color:#f87171;">🗑</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" style="text-align:center; color:var(--text-secondary); padding:32px;">No logged exam schedules tracked inside active operational queues.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+<div class="modal-overlay" id="examModal">
+    <div class="premium-glass-card modal-wrapper">
+        <div style="display:flex; justify-content:space-between; margin-bottom:24px;">
+            <h3 style="font-weight:600;">Schedule New Exam</h3>
+            <button class="btn-action-icon" onclick="document.getElementById('examModal').classList.remove('active')">✕</button>
+        </div>
+        <form method="POST" action="{{ url_for('exam_index') }}">
+            <div class="form-group">
+                <label class="form-label">Exam Name/Identifier</label>
+                <input type="text" name="exam_name" class="form-input" required placeholder="End Sem Theoretical Evaluation">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Mapped Subject Module Object</label>
+                <select name="subject_id" class="form-input" style="background:#1e1b4b;" required>
+                    {% for sub in subjects %}
+                    <option value="{{ sub.id }}">{{ sub.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                <div class="form-group">
+                    <label class="form-label">Target Evaluation Date</label>
+                    <input type="date" name="date" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Execution Time Lock</label>
+                    <input type="time" name="time" class="form-input" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Critical Priority Rating</label>
+                <select name="priority" class="form-input" style="background:#1e1b4b;">
+                    <option value="Low">Low Priority Tier</option>
+                    <option value="Medium" selected>Medium Core Balance</option>
+                    <option value="High">High Critical Threshold</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-premium">Commit To Cluster Matrix</button>
+        </form>
+    </div>
+</div>
+
+<script>
+// Real-time Countdown Synchronization Engine
+function refreshCountdowns() {
+    document.querySelectorAll('.live-countdown').forEach(element => {
+        const targetStr = element.getAttribute('data-timestamp');
+        if(!targetStr) return;
+        
+        const targetTime = new Date(targetStr).getTime();
+        const now = new Date().getTime();
+        const discrepancy = targetTime - now;
+        
+        if (discrepancy <= 0) {
+            element.innerHTML = "<span style='color:#ef4444; font-weight:600;'>Event Executed/Active</span>";
+            return;
+        }
+        
+        const days = Math.floor(discrepancy / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((discrepancy % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((discrepancy % (1000 * 60 * 60)) / (1000 * 60));
+        
+        element.textContent = `${days}d ${hours}h ${minutes}m`;
+    });
+}
+setInterval(refreshCountdowns, 60000);
+document.addEventListener("DOMContentLoaded", refreshCountdowns);
+</script>
+{% endblock %}

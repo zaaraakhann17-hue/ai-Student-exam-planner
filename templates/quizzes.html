@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block title %}AI Core Evaluation Generator | Apex Planner{% endblock %}
+{% block content %}
+<div class="dashboard-layout animate-fade-in">
+    <aside class="app-sidebar">
+        <div>
+            <div class="sidebar-brand">
+                <div style="width:12px; height:12px; background:var(--accent-cyan); border-radius:50%;"></div>
+                <span>Apex Exam Engine</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="{{ url_for('dashboard_home') }}" class="sidebar-link">Dashboard Matrix</a></li>
+                <li><a href="{{ url_for('subject_index') }}" class="sidebar-link">Subject Modules</a></li>
+                <li><a href="{{ url_for('exam_index') }}" class="sidebar-link">Exam Calendars</a></li>
+                <li><a href="{{ url_for('task_index') }}" class="sidebar-link">Study Sprints</a></li>
+                <li><a href="{{ url_for('quiz_dashboard') }}" class="sidebar-link active">AI Core Engine</a></li>
+            </ul>
+        </div>
+        <a href="{{ url_for('auth_logout') }}" class="sidebar-link" style="color: #ef4444;">Terminate Session</a>
+    </aside>
+
+    <main class="dashboard-mainframe">
+        <header class="dashboard-header">
+            <div>
+                <h1 style="font-weight:700; font-size:2rem; letter-spacing:-0.5px;">Generative AI Quiz Engine</h1>
+                <p style="color:var(--text-secondary);">Synthesize real-time mock evaluations fueled by Gemini LLM nodes.</p>
+            </div>
+        </header>
+
+        <section class="visualization-row" style="grid-template-columns: 1fr 1fr;">
+            <!-- Quiz Request Parameters Panel -->
+            <div class="premium-glass-card" style="padding:32px;">
+                <h3 style="margin-bottom:20px; font-weight:600;">Configure AI Target Generation</h3>
+                <form method="POST" action="{{ url_for('quiz_dashboard') }}">
+                    <div class="form-group">
+                        <label class="form-label">Target Core Subject Module</label>
+                        <select name="subject_id" class="form-input" style="background:#1e1b4b;" required>
+                            {% for sub in subjects %}
+                            <option value="{{ sub.id }}">{{ sub.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Complexity Scale Difficulty</label>
+                        <select name="difficulty" class="form-input" style="background:#1e1b4b;">
+                            <option value="Easy">Easy Baseline</option>
+                            <option value="Medium" selected>Medium Core Evaluation</option>
+                            <option value="Hard">Hard Edge Case</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Reference Material / Paste Syllabus</label>
+                        <textarea name="paste_text" class="form-input" rows="6" placeholder="Paste structural text details, target subject parameters, or lecture review nodes here..." style="resize:none;"></textarea>
+                    </div>
+                    <button type="submit" class="btn-premium">Trigger AI Generation Node</button>
+                </form>
+            </div>
+
+            <!-- Historical Registry Metrics Logs -->
+            <div class="premium-glass-card" style="padding:32px; overflow-y:auto; max-height:550px;">
+                <h3 style="margin-bottom:20px; font-weight:600;">Generated Quizzes Timeline</h3>
+                <div style="display:flex; flex-direction:column; gap:16px;">
+                    {% for q in quizzes %}
+                    <div style="padding:16px; border:1px solid var(--glass-border); border-radius:12px; background:rgba(255,255,255,0.01); display:flex; justify-content:space-between; align-items:center;">
+                        <div>
+                            <h4><strong>{{ q.title }}</strong></h4>
+                            <p style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;">Complexity: {{ q.difficulty }} | Compiled: {{ q.created_at.strftime('%m/%d %I:%M %p') }}</p>
+                        </div>
+                        <a href="{{ url_for('quiz_attempt', quiz_id=q.id) }}" class="btn-premium" style="width:auto; padding:8px 16px; font-size:0.875rem; text-decoration:none;">Launch</a>
+                    </div>
+                    {% else %}
+                    <p style="color:var(--text-secondary);">No historical evaluation clusters logged.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard Workspace | AI Planner{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout animate-fade-in">
+    <!-- Animated Sidebar Navigation -->
+    <aside class="app-sidebar">
+        <div>
+            <div class="sidebar-brand">
+                <div style="width: 12px; height: 12px; background: var(--accent-cyan); border-radius: 50%;"></div>
+                <span>Apex Exam Engine</span>
+            </div>
+            <ul class="sidebar-menu">
+              <li><a href="{{ url_for('dashboard_home') }}" class="sidebar-link active">Dashboard Matrix</a></li>
+              <li><a href="{{ url_for('subject_index') }}" class="sidebar-link">Subject Modules</a></li>
+              <li><a href="{{ url_for('exam_index') }}" class="sidebar-link">Exam Calendars</a></li>
+              <li><a href="{{ url_for('task_index') }}" class="sidebar-link">Study Sprints</a></li>
+              <li><a href="{{ url_for('quiz_dashboard') }}" class="sidebar-link">AI Core Engine</a></li>
+              <li><a href="{{ url_for('reports_dashboard') }}" class="sidebar-link">Analytics Reports</a></li>
+            </ul>
+        </div>
+        <div>
+            <div style="padding: 16px; background: rgba(255,255,255,0.02); border-radius: 12px; margin-bottom: 16px;">
+                <p style="font-size: 0.75rem; color: var(--text-secondary);">OPERATOR CONTEXT</p>
+                <p style="font-size: 0.9rem; font-weight: 600; color: white;">{{ current_user.name }}</p>
+            </div>
+            <a href="{{ url_for('auth_logout') }}" class="sidebar-link" style="color: #ef4444;">Terminate Session</a>
+        </div>
+    </aside>
+
+    <!-- Main Viewport Context -->
+    <main class="dashboard-mainframe">
+        <header class="dashboard-header">
+            <div>
+                <h1 style="font-weight: 700; font-size: 2rem; letter-spacing: -0.5px;">Workspace Control Center</h1>
+                <p style="color: var(--text-secondary); margin-top: 4px;">Dynamic breakdown metrics framework.</p>
+            </div>
+            <div class="premium-glass-card" style="padding: 12px 24px; display: flex; align-items: center; gap: 12px;">
+                <span style="color: var(--text-secondary); font-size: 0.875rem;">Study Streak:</span>
+                <span style="font-weight: 700; color: var(--accent-cyan);">🔥 {{ current_user.current_streak }} Days</span>
+            </div>
+        </header>
+
+        <!-- Dynamic Metrics Pipeline Grid -->
+        <section class="analytics-grid">
+            <div class="premium-glass-card stat-card">
+                <p class="stat-label">Productivity Index</p>
+                <p class="stat-value" style="color: var(--accent-cyan);">{{ productivity_score }}<span style="font-size: 1rem; color: var(--text-secondary);">/100</span></p>
+            </div>
+            <div class="premium-glass-card stat-card">
+                <p class="stat-label">Tasks Pending Execution</p>
+                <p class="stat-value" style="color: var(--accent-purple);">{{ pending_tasks|length }}</p>
+            </div>
+            <div class="premium-glass-card stat-card">
+                <p class="stat-label">Completed Framework Nodes</p>
+                <p class="stat-value" style="color: #10b981;">{{ completed_tasks_count }}</p>
+            </div>
+            <div class="premium-glass-card stat-card">
+                <p class="stat-label">Task Completion Rate</p>
+                <p class="stat-value" style="color: var(--accent-blue);">{{ completion_rate }}%</p>
+            </div>
+        </section>
+
+        <!-- Visualization Vectors Section -->
+        <section class="visualization-row">
+            <div class="premium-glass-card chart-card">
+                <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 16px;">Weekly Target Execution Curve</h3>
+                <div class="chart-container">
+                    <img src="{{ weekly_chart }}" class="chart-image" alt="Weekly Performance Curve">
+                </div>
+            </div>
+            <div class="premium-glass-card chart-card">
+                <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 16px;">Module Target Balance</h3>
+                <div class="chart-container">
+                    <img src="{{ distribution_chart }}" class="chart-image" alt="Subject Distribution Vector">
+                </div>
+            </div>
+        </section>
+
+        <!-- Motivational Quote Blockquote -->
+        <blockquote class="premium-glass-card" style="padding: 20px; border-left: 4px solid var(--accent-purple); font-style: italic; color: var(--text-secondary); margin-top: 24px;">
+            "{{ quote }}"
+        </blockquote>
+    </main>
+</div>
+{% endblock %}
